@@ -5,7 +5,7 @@ test("kan öppna frågor och svar" , async ({ page }) => {
         await page.locator("#wsalayer").getByRole("button", {name: "Stäng"}).click();
     });
     await page.goto("https://www.lakemedelsverket.se/sv", { waitUntil: "domcontentloaded" });
-    await page.getByRole("link", { name : "Frågor och svar", exact: true } ).click();
+    await page.getByRole("link", { name : "Frågor och svar", exact: true } ).first().click();
     await expect(page.getByRole("heading", { name: "Kontakta oss"}) ).toBeVisible();
 
 });
